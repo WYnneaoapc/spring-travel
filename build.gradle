@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group 'com.happywynne'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'com.happywynne.spring.travel.TravelStart'
+}
+
+dependencies {
+    // The original spring-travel.gradle depended on local source modules
+    // (:spring-beans, :spring-core, :spring-context, :spring-aop) from a Spring
+    // Framework fork. Those modules are not part of this repository, so we
+    // depend on the published Spring artifacts from Maven Central instead.
+    // spring-context transitively brings in spring-core, spring-beans, spring-aop
+    // and spring-expression.
+    implementation 'org.springframework:spring-context:6.1.14'
+    implementation 'org.springframework:spring-aspects:6.1.14'
+    implementation 'org.aspectj:aspectjweaver:1.9.22.1'
+
+    testImplementation platform('org.junit:junit-bom:5.10.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = true
+    }
+}
